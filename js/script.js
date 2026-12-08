@@ -76,6 +76,19 @@ function createServiceCard(service, index) {
     card.appendChild(title);
     card.appendChild(description);
     card.appendChild(arrow);
+
+    // ЛР13, задание 14. Значение совпадает с option услуги.
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.classList.add("button", "order-button");
+    orderButton.textContent = "Заказать";
+    orderButton.dataset.service = String(index + 1);
+    orderButton.addEventListener("click", () => {
+        document.querySelector("#contact-service").value = orderButton.dataset.service;
+        document.querySelector("#contact-form").scrollIntoView({ behavior: "smooth" });
+        document.querySelector("#contact-name").focus({ preventScroll: true });
+    });
+    card.appendChild(orderButton);
     return card;
 }
 
@@ -519,9 +532,12 @@ function updateEmptyState(projects) {
 let category = "all";
 let technology = "all";
 let sortBy = "default";
+let query = "";
 
 function updateProjects() {
-    const byCategory = filterProjects(projects, category);
+    // ЛР13, задание 05. Поиск перед фильтрами и сортировкой.
+    const searched = searchProjects(projects, query);
+    const byCategory = filterProjects(searched, category);
     const byTechnology = filterByTechnology(byCategory, technology);
     const sorted = sortProjects(byTechnology, sortBy);
     renderProjects(sorted, limit);
@@ -530,3 +546,58 @@ function updateProjects() {
 }
 
 updateProjects();
+
+// ЛР13, задание 02. Ввод и очистка поискового запроса.
+const searchInput = document.querySelector("#project-search");
+searchInput.addEventListener("input", () => {
+    query = searchInput.value.trim();
+    limit = 4;
+    updateProjects();
+});
+
+document.querySelector("#clear-search").addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    limit = 4;
+    updateProjects();
+    searchInput.focus();
+});
+
+// ЛР13, задания 03–04. Название, описание или технология.
+function searchProjects(projects, query = "") {
+    const text = query.trim().toLowerCase();
+    return projects.filter(project =>
+        project.title.toLowerCase().includes(text) ||
+        project.description.toLowerCase().includes(text) ||
+        project.technologies.some(tech => tech.toLowerCase().includes(text))
+    );
+}
+
+// ЛР13, задание 05. Все обработчики обновляют единое состояние.
+const categoryButtons = document.querySelectorAll(".category");
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        category = button.dataset.category;
+        categoryButtons.forEach(item => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+        });
+        limit = 4;
+        updateProjects();
+    });
+});
+
+document.querySelector("#tech").addEventListener("change", event => {
+    technology = event.target.value;
+    limit = 4;
+    updateProjects();
+});
+
+document.querySelector("#sort").addEventListener("change", event => {
+    sortBy = event.target.value;
+    limit = 4;
+    updateProjects();
+});
+
+document.querySelector("#show-more").addEventListener("click", showMore);

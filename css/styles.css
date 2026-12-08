@@ -650,6 +650,27 @@ body.dark select {
     color: #f1eff8;
 }
 
+/* ЛР13. Поиск и состояния полей. */
+.project-search { margin-bottom: 20px; }
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search-row input { margin: 0; min-width: 0; }
+.search-row button { flex-shrink: 0; }
+.form-field { min-width: 0; }
+.form-field select { display: block; width: 100%; margin-top: 6px; }
+.field-error { display: block; min-height: 20px; color: #b52222; }
+.valid { border-color: #228448; }
+.invalid { border-color: #b52222; }
+input[type="checkbox"] { display: inline-block; width: auto; margin: 0; }
+.agreement-label { display: flex; align-items: flex-start; gap: 10px; }
+#contact-agreement.invalid { outline: 2px solid #b52222; }
+#contact-agreement.valid { outline: 2px solid #228448; }
+#form-result { color: #176c38; }
+.order-button { display: block; margin-top: 18px; }
+body.dark .field-error { color: #ffaaaa; }
+body.dark #form-result { color: #9ee5b2; }
+body.dark input.valid, body.dark textarea.valid, body.dark select.valid { border-color: #69cb90; }
+body.dark input.invalid, body.dark textarea.invalid, body.dark select.invalid { border-color: #ffaaaa; }
+
 /* На телефоне блоки располагаются друг под другом. */
 @media (max-width: 700px) {
     .header {

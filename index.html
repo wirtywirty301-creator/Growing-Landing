@@ -130,6 +130,14 @@
                     <span>работы.</span>
                 </h2>
                 <!-- ЛР12, задание 02. Карточки создаются в JavaScript. -->
+                <!-- ЛР13, задание 02. Поиск проектов. -->
+                <div class="project-search">
+                    <label for="project-search">Поиск по проектам</label>
+                    <div class="search-row">
+                        <input id="project-search" type="search" placeholder="Название, описание или технология">
+                        <button id="clear-search" class="button secondary" type="button">Очистить</button>
+                    </div>
+                </div>
                 <div class="categories" aria-label="Категории проектов">
                     <button
                         class="category active"
@@ -283,22 +291,50 @@
                     Давайте
                     <span>общаться.</span>
                 </h2>
-                <form class="contact-form">
-                    <label>
-                        Имя
-                        <input type="text" name="name" placeholder="Ваше имя" required="">
-                    </label>
-                    <label>
-                        Email
-                        <input type="email" name="email" placeholder="you@example.com" required="">
-                    </label>
-                    <label class="message">
-                        Сообщение
-                        <textarea name="message" rows="4" placeholder="Расскажите о своей идее" required="">
-                        </textarea>
-                    </label>
+                <!-- ЛР13, задание 06. Форма с собственной проверкой. -->
+                <form id="contact-form" class="contact-form" novalidate>
+                    <div class="form-field">
+                        <label for="contact-name">Имя</label>
+                        <input id="contact-name" type="text" name="name" autocomplete="name" aria-describedby="name-error" required>
+                        <small id="name-error" class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-email">Email</label>
+                        <input id="contact-email" type="email" name="email" autocomplete="email" aria-describedby="email-error" required>
+                        <small id="email-error" class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-phone">Телефон (+996)</label>
+                        <input id="contact-phone" type="tel" name="phone" placeholder="+996 (700) 123-456" autocomplete="tel" aria-describedby="phone-error" required>
+                        <small id="phone-error" class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-service">Услуга</label>
+                        <select id="contact-service" name="service" aria-describedby="service-error" required>
+                            <option value="">Выберите услугу</option>
+                            <option value="1">Современные лендинги</option>
+                            <option value="2">Адаптивная вёрстка</option>
+                            <option value="3">Интерактивность</option>
+                            <option value="4">Веб-приложения</option>
+                        </select>
+                        <small id="service-error" class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field message">
+                        <label for="contact-message">Сообщение</label>
+                        <textarea id="contact-message" name="message" rows="4" maxlength="500" aria-describedby="message-error message-count" required></textarea>
+                        <small id="message-count">0 / 500</small>
+                        <small id="message-error" class="field-error" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field message">
+                        <label class="agreement-label" for="contact-agreement">
+                            <input id="contact-agreement" type="checkbox" name="agreement" value="yes" aria-describedby="agreement-error" required>
+                            Согласен на обработку данных учебной формы
+                        </label>
+                        <small id="agreement-error" class="field-error" aria-live="polite"></small>
+                    </div>
                     <button class="button" type="submit">Отправить</button>
-                    <p>Учебная форма. Отправка на сервер не подключена.</p>
+                    <p>Учебная форма: используйте тестовые данные. Отправка без сервера.</p>
+                    <p id="form-result" class="message" role="status"></p>
                 </form>
             </section>
         </main>
