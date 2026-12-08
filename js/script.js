@@ -260,6 +260,146 @@ function nextSlide() {
 
 document.querySelector("#show-more").addEventListener("click", showMore);
 
+// ЛР13, задание 06. Поля и сообщения формы.
+const form = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#contact-name");
+const emailInput = document.querySelector("#contact-email");
+const phoneInput = document.querySelector("#contact-phone");
+const serviceInput = document.querySelector("#contact-service");
+const messageInput = document.querySelector("#contact-message");
+const agreementInput = document.querySelector("#contact-agreement");
+const formResult = document.querySelector("#form-result");
+const messageCount = document.querySelector("#message-count");
+
+function showResult(input, error, message) {
+    error.textContent = message;
+    input.classList.toggle("invalid", message !== "");
+    input.classList.toggle("valid", message === "");
+    input.setAttribute("aria-invalid", String(message !== ""));
+    return message === "";
+}
+
+// ЛР13, задание 08. Буквы Unicode, пробел и дефис между частями имени.
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+function validateName() {
+    const name = nameInput.value.trim();
+    const valid = name.length >= 2 && name.length <= 50 && nameRe.test(name);
+    return showResult(nameInput, document.querySelector("#name-error"),
+        valid ? "" : "Введите имя из 2–50 букв, допустимы пробелы и дефисы");
+}
+
+// ЛР13, задание 09. Учебная проверка формата email.
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function validateEmail() {
+    const valid = emailRe.test(emailInput.value.trim());
+    return showResult(emailInput, document.querySelector("#email-error"),
+        valid ? "" : "Введите корректный email");
+}
+
+// ЛР13, задание 10. +996 и ровно девять цифр национального номера.
+const phoneRe = /^\+996\d{9}$/;
+function validatePhone() {
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    return showResult(phoneInput, document.querySelector("#phone-error"),
+        phoneRe.test(phone) ? "" : "Введите номер +996 и девять цифр");
+}
+
+// ЛР13, задание 11. Маска не заменяет проверку номера.
+let previousPhone = "";
+phoneInput.addEventListener("input", event => {
+    const value = phoneInput.value;
+    const caret = phoneInput.selectionStart;
+    let digits = value.replace(/\D/g, "");
+
+    // Другой код страны сохраняем для сообщения об ошибке, не подменяем на +996.
+    if (value.startsWith("+") && !value.startsWith("+996")) {
+        previousPhone = value;
+        return;
+    }
+
+    const countryLength = value.startsWith("+996") ? 3 : 0;
+    digits = digits.slice(countryLength);
+    let beforeCaret = Math.max(0, value.slice(0, caret).replace(/\D/g, "").length - countryLength);
+
+    // Если Backspace удалил разделитель, убираем предыдущую цифру.
+    if (event.inputType === "deleteContentBackward" &&
+        value.replace(/\D/g, "") === previousPhone.replace(/\D/g, "") && beforeCaret > 0) {
+        digits = digits.slice(0, beforeCaret - 1) + digits.slice(beforeCaret);
+        beforeCaret--;
+    }
+
+    digits = digits.slice(0, 9);
+    let result = digits ? `+996 (${digits.slice(0, 3)}` : "";
+    if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    phoneInput.value = result;
+    previousPhone = result;
+
+    // Возвращаем курсор к тому же количеству введённых цифр.
+    let position = result.length;
+    let count = 0;
+    for (let i = 6; i < result.length; i++) {
+        if (/\d/.test(result[i])) count++;
+        if (count === beforeCaret) {
+            position = i + 1;
+            break;
+        }
+    }
+    phoneInput.setSelectionRange(position, position);
+});
+
+// ЛР13, задание 12. Услуга, сообщение, согласие и счётчик.
+function validateService() {
+    const valid = ["1", "2", "3", "4"].includes(serviceInput.value);
+    return showResult(serviceInput, document.querySelector("#service-error"),
+        valid ? "" : "Выберите услугу");
+}
+
+function validateMessage() {
+    const length = messageInput.value.trim().length;
+    return showResult(messageInput, document.querySelector("#message-error"),
+        length >= 10 && length <= 500 ? "" : "Введите сообщение от 10 до 500 символов");
+}
+
+function validateAgreement() {
+    return showResult(agreementInput, document.querySelector("#agreement-error"),
+        agreementInput.checked ? "" : "Необходимо согласие на обработку данных");
+}
+
+messageInput.addEventListener("input", () => {
+    messageCount.textContent = messageInput.value.length + " / 500";
+});
+
+// ЛР13, задания 07 и 13. Единственный обработчик submit.
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    formResult.textContent = "";
+    const validName = validateName();
+    const validEmail = validateEmail();
+    const validPhone = validatePhone();
+    const validService = validateService();
+    const validMessage = validateMessage();
+    const validAgreement = validateAgreement();
+
+    if (!(validName && validEmail && validPhone && validService && validMessage && validAgreement)) {
+        return;
+    }
+
+    const data = Object.fromEntries(new FormData(form));
+    console.log("Учебная заявка:", data);
+    formResult.textContent = "Учебная заявка обработана локально. Отправки на сервер нет.";
+    form.reset();
+    previousPhone = "";
+    messageCount.textContent = "0 / 500";
+    form.querySelectorAll(".valid, .invalid").forEach(input => {
+        input.classList.remove("valid", "invalid");
+        input.removeAttribute("aria-invalid");
+    });
+    form.querySelectorAll(".field-error").forEach(error => {
+        error.textContent = "";
+    });
+});
+
 // Задание 14. Предыдущий отзыв
 function prevSlide() {
     // + reviews.length защищает от отрицательного индекса.
