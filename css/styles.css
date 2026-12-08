@@ -1,0 +1,697 @@
+/* Основные цвета и размеры страницы. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #fcfbff;
+    color: #242238;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span, h1 span, h2 span {
+    color: #6936e8;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #6936e8;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ded9e9;
+    border-radius: 50%;
+    background: white;
+    color: #242238;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+section {
+    padding: 48px 0;
+    border-bottom: 1px solid #e9e5f3;
+    scroll-margin-top: 20px;
+}
+
+h1 {
+    font-size: 52px;
+    line-height: 1.03;
+    letter-spacing: -2px;
+    margin: 14px 0 20px;
+}
+
+h2 {
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin: 8px 0 24px;
+}
+
+h3 {
+    font-size: 18px;
+    margin: 6px 0;
+}
+
+p {
+    margin: 10px 0;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    min-height: 480px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #f0ebff;
+    border-radius: 20px;
+    color: #4c2fa1;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#developer-name {
+    font-weight: bold;
+    margin-top: 24px;
+}
+
+.hero-description {
+    max-width: 440px;
+    font-size: 14px;
+    color: #575367;
+}
+
+#developer-position {
+    font-weight: bold;
+    color: #6936e8;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: 1px solid #6936e8;
+    border-radius: 8px;
+    background: #6936e8;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.secondary {
+    background: white;
+    color: #242238;
+    border-color: #ded9e9;
+}
+
+.hero-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 320px;
+    border: 1px solid #e2daf8;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #e9e0ff, #fcfbff 70%);
+}
+
+.code-window {
+    width: 90%;
+    background: #25233d;
+    color: #e8e4ff;
+    border-radius: 12px;
+    transform: rotate(-4deg);
+    box-shadow: 0 20px 35px #4e339125;
+}
+
+.code-title {
+    padding: 12px;
+    border-bottom: 1px solid #ffffff12;
+    text-align: center;
+    font-size: 11px;
+}
+
+.code-title span {
+    float: left;
+    color: #9ee5b2;
+}
+
+pre {
+    padding: 16px 20px;
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.floating {
+    position: absolute;
+    z-index: 1;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px #29204712;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.top {
+    top: 25px;
+    right: 0;
+}
+
+.bottom {
+    bottom: 18px;
+    left: 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #5730b7;
+    font-weight: bold;
+}
+
+.learning-card, .progress-card, .card {
+    border: 1px solid #e4e0ec;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.learning-card {
+    background: #f2edff;
+    font-size: 13px;
+}
+
+.spark {
+    font-size: 26px;
+    color: #865be6;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.tags span {
+    background: white;
+    border: 1px solid #e5dff5;
+    border-radius: 20px;
+    padding: 3px 10px;
+    color: #5730b7;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.skills-summary {
+    color: #575367;
+}
+
+.skills-list {
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.skills-list .skill-tag {
+    background: #f2edff;
+    border: 1px solid #d9ccff;
+    border-radius: 20px;
+    padding: 8px 15px;
+    color: #5730b7;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.about-panel {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#developer-city, #developer-email {
+    font-weight: bold;
+}
+
+#developer-availability {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: #176c38;
+    background: #dcf9e5;
+    font-weight: bold;
+}
+
+.progress-card {
+    margin-top: 14px;
+    font-size: 12px;
+    padding: 20px;
+}
+
+.progress-card p span {
+    float: right;
+    color: #6936e8;
+}
+
+.progress {
+    height: 7px;
+    background: #ece6fa;
+    border-radius: 10px;
+}
+
+.progress div {
+    width: 15%;
+    height: 100%;
+    background: #6936e8;
+    border-radius: 10px;
+}
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+    background: white;
+}
+
+.card p {
+    font-size: 13px;
+    color: #575367;
+}
+
+.services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-card {
+    position: relative;
+    min-height: 220px;
+    border: 1px solid #e4e0ec;
+    border-radius: 12px;
+    padding: 24px;
+    background: white;
+}
+
+.service-icon {
+    display: block;
+    color: #6936e8;
+    font-size: 30px;
+}
+
+.card-number {
+    display: block;
+    margin-top: 18px;
+    color: #8b7bb8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.service-card p {
+    font-size: 13px;
+    color: #575367;
+}
+
+.card-arrow {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    color: #6936e8;
+    font-size: 20px;
+}
+
+.project-number {
+    color: #6936e8;
+    font-size: 28px;
+}
+
+.statistics-grid .card {
+    text-align: center;
+    padding: 16px;
+}
+
+.statistics-grid strong {
+    color: #6936e8;
+    font-size: 36px;
+}
+
+.statistics-grid p {
+    margin: 0;
+}
+
+.faq-list {
+    max-width: 750px;
+}
+
+.faq-item {
+    border-bottom: 1px solid #e4e0ec;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 18px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.faq-sign {
+    color: #6936e8;
+    font-size: 20px;
+}
+
+.faq-answer {
+    display: none;
+    margin: 0 0 18px;
+    color: #575367;
+}
+
+/* Задание 08: ответ виден, когда у его родителя .faq-item есть класс active. */
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+.review-card {
+    max-width: 750px;
+    padding: 24px;
+    border: 1px solid #e4e0ec;
+    border-radius: 12px;
+    background: white;
+}
+
+.review-rating {
+    color: #6936e8;
+    letter-spacing: 3px;
+}
+
+.review-text {
+    min-height: 48px;
+    font-size: 17px;
+}
+
+.review-author {
+    color: #575367;
+    font-weight: bold;
+}
+
+.slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.slider-prev, .slider-next {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #6936e8;
+    border-radius: 50%;
+    background: transparent;
+    color: #6936e8;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.review-counter {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Задание 04: эти стили включаются, когда JavaScript добавляет body класс dark. */
+body.dark {
+    background: #1f1d2e;
+    color: #f1eff8;
+}
+
+body.dark .theme-toggle,
+body.dark .card,
+body.dark .service-card,
+body.dark .review-card,
+body.dark input,
+body.dark textarea,
+body.dark .floating,
+body.dark .secondary {
+    background: #2b283d;
+    color: #f1eff8;
+    border-color: #45405d;
+}
+
+body.dark .learning-card {
+    background: #332d4d;
+    border-color: #45405d;
+}
+
+body.dark .hero-art {
+    background: radial-gradient(ellipse, #332d4d, #1f1d2e 70%);
+    border-color: #45405d;
+}
+
+body.dark section,
+body.dark .faq-item {
+    border-color: #45405d;
+}
+
+body.dark .hero-description,
+body.dark .card p,
+body.dark .service-card p,
+body.dark .faq-answer,
+body.dark .review-author,
+body.dark .contact-form p,
+body.dark footer {
+    color: #bbb6cc;
+}
+
+.contact-form {
+    max-width: 750px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+label {
+    font-size: 14px;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 12px;
+    font: inherit;
+    color: inherit;
+    border: 1px solid #ded9e9;
+    border-radius: 8px;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.message {
+    grid-column: 1 / -1;
+}
+
+.contact-form p {
+    font-size: 12px;
+    color: #575367;
+}
+
+footer {
+    padding: 24px 0;
+    font-size: 12px;
+    color: #575367;
+}
+
+/* ЛР12, задание 03. Портфолио. */
+.categories, .project-filters, .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.category, select {
+    padding: 10px 14px;
+    border: 1px solid #ded9e9;
+    border-radius: 8px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.category.active {
+    background: #6936e8;
+    border-color: #6936e8;
+    color: white;
+}
+
+.project-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    overflow: hidden;
+    border: 1px solid #e4e0ec;
+    border-radius: 12px;
+    padding: 20px;
+    background: white;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.project-tags {
+    margin: 14px 0;
+    gap: 6px;
+}
+
+.project-tags span {
+    padding: 3px 9px;
+    border-radius: 20px;
+    background: #f2edff;
+    color: #5730b7;
+    font-size: 12px;
+}
+
+#show-more {
+    margin-top: 24px;
+}
+
+.hidden {
+    display: none;
+}
+
+body.dark .project-card,
+body.dark .category:not(.active),
+body.dark select {
+    background: #2b283d;
+    border-color: #45405d;
+    color: #f1eff8;
+}
+
+/* На телефоне блоки располагаются друг под другом. */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 14px;
+        font-size: 12px;
+    }
+
+    .hero, .about-grid, .three, .services-grid, .contact-form, .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        gap: 20px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 32px 0;
+    }
+
+    .about-grid {
+        gap: 20px;
+    }
+
+    .hero-art {
+        min-height: 280px;
+    }
+
+    pre {
+        font-size: 10px;
+    }
+
+}
