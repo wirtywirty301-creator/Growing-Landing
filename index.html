@@ -200,6 +200,10 @@
                     </label>
                 </div>
 
+                <!-- ЛР14, задание 08. Режим избранного и общий счётчик. -->
+                <button id="only-favorites" class="button" type="button" aria-pressed="false">
+                    Избранное (<span id="favorites-count">0</span>)
+                </button>
                 <p id="count" aria-live="polite"></p>
 
                 <div id="projects-list" class="projects-grid"></div>
@@ -332,12 +336,16 @@
                         </label>
                         <small id="agreement-error" class="field-error" aria-live="polite"></small>
                     </div>
-                    <button class="button" type="submit">Отправить</button>
+                    <button id="send-btn" class="button" type="submit">Отправить</button>
                     <p>Учебная форма: используйте тестовые данные. Отправка без сервера.</p>
-                    <p id="form-result" class="message" role="status"></p>
+                    <!-- ЛР14, задание 14. Статус учебной отправки. -->
+                    <div id="form-status" role="status" hidden>
+                        <span class="spinner" hidden></span>
+                        <span id="status-text"></span>
+                    </div>
                 </form>
             </section>
         </main>
-        <footer class="container">Growing Landing · Учебное портфолио · 2026</footer>
+        <footer class="container">Growing Landing · Учебное портфолио · 2026<br>Загрузок в этой вкладке: <span id="visits-count">0</span></footer>
     </body>
 </html>

@@ -716,3 +716,39 @@ body.dark input.invalid, body.dark textarea.invalid, body.dark select.invalid { 
     }
 
 }
+
+/* ЛР14, задания 07–08. Избранное. */
+.favorite-button {
+    margin-top: 12px;
+    padding: 6px 14px;
+    border: 1px solid #6936e8;
+    border-radius: 8px;
+    background: transparent;
+    color: #6936e8;
+    font-size: 25px;
+    cursor: pointer;
+}
+.favorite-button[aria-pressed="true"] { color: #be185d; }
+#only-favorites[aria-pressed="true"] { background: #be185d; }
+
+/* ЛР14, задание 14. Состояния формы. */
+[hidden] { display: none !important; }
+#form-status { margin-top: 16px; }
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading { color: #6d28d9; }
+.success { color: #15803d; }
+.error { color: #b91c1c; }
+body.dark .loading { color: #c4b5fd; }
+body.dark .success { color: #86efac; }
+body.dark .error { color: #fca5a5; }
+button:disabled { opacity: 0.6; cursor: wait; }
